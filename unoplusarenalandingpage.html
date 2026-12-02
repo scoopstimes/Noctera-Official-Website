@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNO+ Party Arena — Mainkan Bersama Teman-Temanmu!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" />
+  <style>
+    :root {
+      --bg-red-dark: #4c0909;
+      --bg-red-main: #7f1010;
+      --bg-panel: #281418;
+      --bg-panel-soft: #361b20;
+      --yellow: #ffdf00;
+      --blue: #0088ff;
+      --blue-dark: #062b7a;
+      --red-card: #e52521;
+      --green-card: #22b14c;
+      --ink: #0d090a;
+      --white: #ffffff;
+      --text-muted: #d8c2c5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-red-dark);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Halftone & Radial Background */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: var(--bg-red-dark);
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(185, 24, 24, 0.8) 0%, transparent 48%),
+        radial-gradient(circle at 82% 75%, rgba(155, 16, 16, 0.78) 0%, transparent 52%),
+        radial-gradient(rgba(0, 0, 0, 0.32) 2.2px, transparent 2.2px);
+      background-size: 100% 100%, 100% 100%, 20px 20px;
+      animation: bgScroll 24s linear infinite;
+    }
+
+    @keyframes bgScroll {
+      0% { background-position: 0 0, 0 0, 0 0; }
+      100% { background-position: 0 0, 0 0, 40px 40px; }
+    }
+
+    /* Ambient Floating Layer */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-item {
+      position: absolute;
+      bottom: -140px;
+      opacity: 0.24;
+      animation: riseAndSpin linear infinite;
+      will-change: transform;
+    }
+
+    .ambient-item img {
+      width: 54px;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      image-rendering: pixelated;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+    }
+
+    .ambient-chip {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    @keyframes riseAndSpin {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.26;
+      }
+      88% {
+        opacity: 0.26;
+      }
+      100% {
+        transform: translateY(-120vh) translateX(var(--drift, 40px)) rotate(var(--spin, 240deg));
+        opacity: 0;
+      }
+    }
+.btn-green {
+  background: var(--green-card);
+  color: var(--white);
+}
+
+.platform-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.platform-btn {
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+  padding: 11px 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.platform-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+.platform-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.platform-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+}
+
+.platform-main .mdi {
+  font-size: 1.35rem;
+}
+
+.platform-size {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.22);
+  letter-spacing: 0.03em;
+}
+
+    /* Click Burst Confetti */
+    .burst-particle {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 999;
+      animation: burstFly 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--bx), var(--by)) scale(0.3) rotate(220deg);
+        opacity: 0;
+      }
+    }
+
+    .mdi {
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pixel-art {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Hero & UI Animations */
+    @keyframes floatHeroCard {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-14px) rotate(calc(var(--rot, 0deg) + 3deg)); }
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: rotate(-2deg) scale(1); }
+      50% { transform: rotate(-0.5deg) scale(1.05); }
+    }
+
+    @keyframes wiggleLogo {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg) scale(1.06); }
+      75% { transform: rotate(5deg) scale(1.06); }
+    }
+
+    @keyframes shineSweep {
+      0% { left: -120%; }
+      45%, 100% { left: 140%; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Typography & Comic Outlines */
+    .comic-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      -webkit-text-stroke: 2px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 0 5px 0 var(--ink);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 3px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      animation: pulseBadge 3.2s ease-in-out infinite;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(40, 20, 24, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 3px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .brand:hover img {
+      animation: wiggleLogo 0.45s ease;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-text strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      color: var(--yellow);
+      -webkit-text-stroke: 1.5px var(--ink);
+      paint-order: stroke fill;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #6cc2ff;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      position: relative;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--yellow);
+      transform: translateY(-2px);
+    }
+
+    .btn-comic {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 16px;
+      border: 3px solid var(--ink);
+      box-shadow: 0 5px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+    }
+
+    .btn-comic::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: skewX(-24deg);
+      animation: shineSweep 4.5s infinite;
+    }
+
+    .btn-comic:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 9px 0 var(--ink);
+    }
+
+    .btn-comic:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .btn-blue {
+      background: var(--blue-dark);
+      color: var(--white);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 58px 0 74px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.08;
+      margin: 16px 0 18px;
+      color: var(--white);
+      animation: popIn 0.6s ease both;
+    }
+
+    .hero-copy h1 span {
+      color: var(--yellow);
+      display: block;
+    }
+
+    .hero-copy p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+      animation: popIn 0.75s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+      animation: popIn 0.85s ease both;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      animation: popIn 0.95s ease both;
+    }
+
+    .mini-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(40, 20, 24, 0.88);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--yellow);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+    }
+
+    .mini-tag:hover {
+      transform: translateY(-3px) rotate(-1.5deg);
+      background: var(--bg-panel-soft);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 18px;
+      perspective: 900px;
+    }
+
+    .hero-card-frame {
+      position: relative;
+      z-index: 2;
+      background: var(--yellow);
+      padding: 10px;
+      border-radius: 26px;
+      border: 4px solid var(--ink);
+      box-shadow: 0 12px 0 var(--ink);
+      transform: rotate(1.5deg);
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .hero-card-frame img {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 18px;
+      border: 3px solid var(--ink);
+    }
+
+    /* Floating Pixel Cards around Hero */
+    .float-card {
+      position: absolute;
+      width: 72px;
+      border-radius: 10px;
+      border: 3px solid var(--ink);
+      box-shadow: 0 7px 0 var(--ink);
+      z-index: 3;
+      cursor: pointer;
+      animation: floatHeroCard 3.8s ease-in-out infinite;
+      transition: scale 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .float-card:hover {
+      scale: 1.18;
+      z-index: 6;
+    }
+
+    .fc-1 { top: -14px; left: 2px; --rot: -14deg; animation-delay: 0s; }
+    .fc-2 { top: -18px; right: 4px; --rot: 13deg; animation-delay: 0.8s; }
+    .fc-3 { bottom: -16px; left: 8px; --rot: -10deg; animation-delay: 1.5s; }
+    .fc-4 { bottom: -14px; right: 6px; --rot: 15deg; animation-delay: 2.2s; }
+
+    /* Section Headings */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      color: var(--white);
+      margin-top: 10px;
+    }
+
+    .section-head h2 span {
+      color: var(--yellow);
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 10px auto 0;
+    }
+
+    /* Staggered Reveal on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Feature Cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-panel);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 7px 0 var(--ink);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px) rotate(-1deg);
+      border-color: var(--yellow);
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 3px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: rotate(-12deg) scale(1.14);
+    }
+
+    .bg-y { background: var(--yellow); color: var(--ink); }
+    .bg-b { background: var(--blue); color: var(--white); }
+    .bg-r { background: var(--red-card); color: var(--white); }
+    .bg-g { background: var(--green-card); color: var(--white); }
+
+    .feature-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      color: var(--yellow);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Pixel Cards Deck Showcase (kartu_1 - kartu_4) */
+    .deck-banner {
+      background: var(--bg-panel);
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      padding: 36px 32px;
+      box-shadow: 0 10px 0 var(--ink);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .deck-copy h3 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin: 12px 0;
+    }
+
+    .deck-copy h3 span {
+      color: var(--yellow);
+    }
+
+    .deck-copy p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .deck-fan {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 10px;
+      min-height: 250px;
+    }
+
+    .deck-fan img {
+      width: 114px;
+      border-radius: 14px;
+      border: 4px solid var(--ink);
+      box-shadow: 0 8px 0 var(--ink);
+      margin-left: -22px;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .deck-fan img:first-child { margin-left: 0; transform: rotate(-12deg) translateY(8px); }
+    .deck-fan img:nth-child(2) { transform: rotate(-4deg) translateY(-4px); }
+    .deck-fan img:nth-child(3) { transform: rotate(5deg) translateY(-4px); }
+    .deck-fan img:nth-child(4) { transform: rotate(13deg) translateY(8px); }
+
+    .deck-fan:hover img:first-child { transform: rotate(-20deg) translate(-16px, -4px); }
+    .deck-fan:hover img:nth-child(2) { transform: rotate(-7deg) translate(-5px, -14px); }
+    .deck-fan:hover img:nth-child(3) { transform: rotate(7deg) translate(5px, -14px); }
+    .deck-fan:hover img:nth-child(4) { transform: rotate(20deg) translate(16px, -4px); }
+
+    .deck-fan img:hover {
+      transform: translateY(-28px) scale(1.16) rotate(0deg) !important;
+      box-shadow: 0 16px 0 var(--ink);
+      z-index: 10;
+    }
+
+    /* Game Modes Split */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .mode-box {
+      border-radius: 24px;
+      border: 4px solid var(--ink);
+      padding: 30px;
+      box-shadow: 0 9px 0 var(--ink);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mode-box:hover {
+      transform: translateY(-7px) scale(1.01);
+    }
+
+    .mode-classic {
+      background: linear-gradient(135deg, #0077e6 0%, #004ea8 100%);
+    }
+
+    .mode-flip {
+      background: linear-gradient(135deg, #e52521 0%, #991111 100%);
+    }
+
+    .mode-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .mode-header .mdi {
+      font-size: 2.1rem;
+      color: var(--yellow);
+      filter: drop-shadow(0 3px 0 var(--ink));
+      transition: transform 0.35s ease;
+    }
+
+    .mode-box:hover .mode-header .mdi {
+      transform: rotate(180deg) scale(1.15);
+    }
+
+    .mode-box h3 {
+      font-size: 1.9rem;
+      color: var(--yellow);
+    }
+
+    .mode-box p {
+      color: var(--white);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .mode-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .mode-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-list li .mdi {
+      color: var(--yellow);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    /* Uniform Screenshot Gallery (4 cards, all identical layout) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .shot-card {
+      background: var(--bg-panel);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 8px 0 var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--yellow);
+    }
+
+    .shot-thumb {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      background: #180b0e;
+      aspect-ratio: 16 / 9;
+    }
+
+    .shot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.38s ease;
+    }
+
+    .shot-card:hover .shot-thumb img {
+      transform: scale(1.05);
+    }
+
+    .shot-caption {
+      padding: 14px 6px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .shot-caption h4 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--yellow);
+    }
+
+    .shot-caption p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .zoom-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-panel-soft);
+      border: 2px solid var(--ink);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .shot-card:hover .zoom-pill {
+      background: var(--yellow);
+      color: var(--ink);
+      transform: scale(1.06);
+    }
+
+    /* Download Banner */
+    .download-box {
+      background: var(--bg-panel);
+      border: 4px solid var(--ink);
+      border-radius: 30px;
+      padding: 44px 36px;
+      box-shadow: 0 12px 0 var(--ink);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .download-box h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+      margin: 12px 0;
+    }
+
+    .download-box h2 span {
+      color: var(--yellow);
+    }
+
+    .download-box p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+
+
+    .platform-btn {
+      min-width: 205px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+    }
+
+    .platform-btn .mdi {
+      font-size: 1.45rem;
+    }
+
+    .android-icon {
+      color: #22b14c;
+    }
+
+    .download-preview img {
+      width: 100%;
+      border-radius: 18px;
+      border: 3px solid var(--ink);
+      box-shadow: 0 8px 0 var(--ink);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .download-preview:hover img {
+      transform: scale(1.03) rotate(-1deg);
+    }
+
+    /* Footer */
+    footer {
+      background: #1f0d11;
+      border-top: 3px solid var(--ink);
+      padding: 34px 0;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .dev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-panel-soft);
+      border: 2px solid var(--ink);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--yellow);
+      margin-bottom: 14px;
+    }
+.footer-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-logo-item {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-logo-item:hover {
+  transform: scale(1.06);
+}
+
+.footer-logo-item.janu img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-logo-item.mattel img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-divider {
+  width: 2px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+}
+
+
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 9, 10, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 920px;
+      width: 100%;
+      background: var(--bg-panel);
+      border: 4px solid var(--yellow);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      gap: 12px;
+    }
+
+    .lightbox-bar span {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--yellow);
+      font-size: 1.15rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .download-box,
+      .deck-banner {
+        grid-template-columns: 1fr;
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        display: none;
+      }
+      .features-grid,
+      .modes-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .float-card {
+        width: 54px;
+      }
+      .deck-fan img {
+        width: 86px;
+        margin-left: -18px;
+      }
+      .download-box,
+      .deck-banner {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Background & Flying Cards Layer -->
+  <div class="bg-stage"></div>
+  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="uno_logo.jpg" alt="Logo UNO+ Arena" />
+        <div class="brand-text">
+          <strong>UNO+</strong>
+          <span>PARTY ARENA</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#fitur">Fitur</a>
+        <a href="#kartu">Kartu Pixel</a>
+        <a href="#mode">Mode Game</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#unduh">Unduh</a>
+      </nav>
+
+      <a href="#unduh" class="btn-comic btn-yellow burst-trigger">
+        <i class="mdi mdi-controller"></i>
+        <span>Main Sekarang</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="badge-pill">
+          <i class="mdi mdi-cards-playing-outline"></i>
+          Party Arena Multiplayer
+        </span>
+        <h1 class="comic-title">
+          Mainkan Bersama
+          <span>Teman-Temanmu!</span>
+        </h1>
+        <p>
+          Serunya adu strategi kartu klasik dan aksi balik kartu penuh kejutan dalam satu arena mabar. Buat room privat, undang pemain di Global Chat, dan kejar posisi puncak papan peringkat!
+        </p>
+
+        <div class="hero-actions">
+          <a href="#unduh" class="btn-comic btn-yellow burst-trigger">
+            <i class="mdi mdi-download"></i>
+            <span>Unduh Gratis</span>
+          </a>
+          <a href="#galeri" class="btn-comic btn-white burst-trigger">
+            <i class="mdi mdi-image-multiple-outline"></i>
+            <span>Lihat Tampilan Game</span>
+          </a>
+        </div>
+
+        <div class="hero-tags">
+          <span class="mini-tag"><i class="mdi mdi-cards"></i> UNO+ Classic & Flip</span>
+          <span class="mini-tag"><i class="mdi mdi-forum"></i> Global & Private Chat</span>
+          <span class="mini-tag"><i class="mdi mdi-devices"></i> Android & Windows</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Floating Interactive Pixel Cards -->
+        <img src="kartu_2.png" alt="Kartu +2 Kuning" class="float-card fc-1 pixel-art burst-trigger" />
+        <img src="kartu_3.png" alt="Kartu Wild +2" class="float-card fc-2 pixel-art burst-trigger" />
+        <img src="kartu_4.png" alt="Kartu 6 Biru" class="float-card fc-3 pixel-art burst-trigger" />
+        <img src="kartu_1.png" alt="Kartu +5 Flip" class="float-card fc-4 pixel-art burst-trigger" />
+
+        <div class="hero-card-frame burst-trigger" id="hero-tilt">
+          <img src="uno_1.jpg" alt="UNO+ Party Arena Banner Utama" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fitur Utama -->
+  <section id="fitur" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge-pill">
+          <i class="mdi mdi-star-four-points"></i>
+          Fitur Unggulan
+        </span>
+        <h2 class="comic-title">Semua yang Kamu Butuhkan <span>Untuk Mabar</span></h2>
+        <p>Dirancang khusus agar sesi main bareng makin hidup, kompetitif, dan gampang terhubung.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card burst-trigger">
+          <div class="feature-icon bg-y">
+            <i class="mdi mdi-trophy"></i>
+          </div>
+          <h3>Papan Peringkat</h3>
+          <p>Raih +10 poin setiap kemenangan ditambah +10 poin per lawan yang dikalahkan di peringkat Global maupun Teman.</p>
+        </div>
+
+        <div class="feature-card burst-trigger">
+          <div class="feature-icon bg-b">
+            <i class="mdi mdi-earth"></i>
+          </div>
+          <h3>Cari Room di Global</h3>
+          <p>Gabung room publik langsung dari obrolan Global hanya dengan satu ketukan tombol atau bagikan kode room.</p>
+        </div>
+
+        <div class="feature-card burst-trigger">
+          <div class="feature-icon bg-g">
+            <i class="mdi mdi-account-group"></i>
+          </div>
+          <h3>Chat & Daftar Teman</h3>
+          <p>Tambah teman baru, pantau status online mereka, dan kirim pesan pribadi langsung di dalam aplikasi.</p>
+        </div>
+
+        <div class="feature-card burst-trigger">
+          <div class="feature-icon bg-r">
+            <i class="mdi mdi-gamepad-variant"></i>
+          </div>
+          <h3>Room Kustom Cepat</h3>
+          <p>Buat ruang permainan baru dalam hitungan detik dan pilih aturan main favorit sebelum pertandingan dimulai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase Kartu Pixel (kartu_1 - kartu_4) -->
+  <section id="kartu" class="reveal">
+    <div class="container">
+      <div class="deck-banner">
+        <div class="deck-copy">
+          <span class="badge-pill">
+            <i class="mdi mdi-palette-outline"></i>
+            Gaya Visual Khas
+          </span>
+          <h3 class="comic-title">Kartu <span>Pixel-Art</span> Kontras Tinggi</h3>
+          <p>
+            Setiap kartu dirancang bergaya pixel retro yang tajam—mulai dari kartu angka, +2 warna-warni, hingga kartu hukuman +5 di mode Flip. Sentuh atau klik salah satu kartu untuk memicu efek dan melihat detailnya!
+          </p>
+        </div>
+
+        <div class="deck-fan">
+          <img src="kartu_2.png" alt="Kartu +2 Kuning" class="pixel-art burst-trigger" onclick="openLightbox('kartu_2.png', 'Kartu +2 Kuning (Classic)')" />
+          <img src="kartu_3.png" alt="Kartu Wild +2" class="pixel-art burst-trigger" onclick="openLightbox('kartu_3.png', 'Kartu Wild +2 Spesial')" />
+          <img src="kartu_4.png" alt="Kartu Angka 6 Biru" class="pixel-art burst-trigger" onclick="openLightbox('kartu_4.png', 'Kartu Angka 6 Biru')" />
+          <img src="kartu_1.png" alt="Kartu +5 Oranye Flip" class="pixel-art burst-trigger" onclick="openLightbox('kartu_1.png', 'Kartu +5 Dark Side (UNO+ Flip)')" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mode Permainan -->
+  <section id="mode" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge-pill">
+          <i class="mdi mdi-tune-variant"></i>
+          Pilih Mode Permainan
+        </span>
+        <h2 class="comic-title">Dua Gaya Main, <span>Satu Arena</span></h2>
+      </div>
+
+      <div class="modes-grid">
+        <div class="mode-box mode-classic burst-trigger">
+          <div class="mode-header">
+            <i class="mdi mdi-cards-playing"></i>
+            <h3 class="comic-title">UNO+ Classic</h3>
+          </div>
+          <p>Aturan klasik yang ikonik dengan kartu aksi +2, Reverse, Skip, dan Wild untuk duel cepat penuh tawa.</p>
+          <ul class="mode-list">
+            <li><i class="mdi mdi-check-decagram"></i> Cocok untuk pemanasan maupun mabar santai</li>
+            <li><i class="mdi mdi-check-decagram"></i> Ritme permainan cepat dan mudah dipahami</li>
+            <li><i class="mdi mdi-check-decagram"></i> Tersedia untuk room privat dan undangan Global</li>
+          </ul>
+        </div>
+
+        <div class="mode-box mode-flip burst-trigger">
+          <div class="mode-header">
+            <i class="mdi mdi-autorenew"></i>
+            <h3 class="comic-title">UNO+ Flip</h3>
+          </div>
+          <p>Balik seluruh dek ke sisi gelap dengan kartu hukuman +5 dan efek ekstrem yang bisa membalikkan keadaan seketika!</p>
+          <ul class="mode-list">
+            <li><i class="mdi mdi-check-decagram"></i> Dua sisi kartu: Light Side & Dark Side</li>
+            <li><i class="mdi mdi-check-decagram"></i> Kartu aksi +5 dan warna khusus berisiko tinggi</li>
+            <li><i class="mdi mdi-check-decagram"></i> Tensi tinggi sampai kartu terakhir habis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeri Screenshot Seragam (4 Kartu 16:9) -->
+  <section id="galeri" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge-pill">
+          <i class="mdi mdi-monitor-screenshot"></i>
+          Cuplikan Layar
+        </span>
+        <h2 class="comic-title">Intip Keseruan <span>UNO+ Arena</span></h2>
+        <p>Klik pada gambar untuk memperbesar tampilan antarmuka permainan.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- uno_2 -->
+        <article class="shot-card burst-trigger" onclick="openLightbox('uno_2.jpg', 'Raih Peringkat Tertinggi Mu!')">
+          <div class="shot-thumb">
+            <img src="uno_2.jpg" alt="Papan Peringkat UNO+ Arena" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <div>
+              <h4>Raih Peringkat Tertinggi Mu!</h4>
+              <p>Sistem poin kompetitif dengan filter Global & Teman.</p>
+            </div>
+            <span class="zoom-pill"><i class="mdi mdi-magnify-plus-outline"></i> Perbesar</span>
+          </div>
+        </article>
+
+        <!-- uno_3 -->
+        <article class="shot-card burst-trigger" onclick="openLightbox('uno_3.jpg', 'Pilih Mode Permainan')">
+          <div class="shot-thumb">
+            <img src="uno_3.jpg" alt="Pilih Mode Permainan UNO+ Arena" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <div>
+              <h4>Pilih Mode Permainan</h4>
+              <p>Bebas tentukan UNO+ Classic atau UNO+ Flip saat buat room.</p>
+            </div>
+            <span class="zoom-pill"><i class="mdi mdi-magnify-plus-outline"></i> Perbesar</span>
+          </div>
+        </article>
+
+        <!-- uno_4 -->
+        <article class="shot-card burst-trigger" onclick="openLightbox('uno_4.jpg', 'Chat dan Cari Teman Baru')">
+          <div class="shot-thumb">
+            <img src="uno_4.jpg" alt="Fitur Teman dan Chat Pribadi" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <div>
+              <h4>Chat dan Cari Teman Baru</h4>
+              <p>Kelola daftar teman dan kirim pesan pribadi real-time.</p>
+            </div>
+            <span class="zoom-pill"><i class="mdi mdi-magnify-plus-outline"></i> Perbesar</span>
+          </div>
+        </article>
+
+        <!-- uno_6 -->
+        <article class="shot-card burst-trigger" onclick="openLightbox('uno_6.jpg', 'Cari Room di Global')">
+          <div class="shot-thumb">
+            <img src="uno_6.jpg" alt="Global Chat dan Undangan Room" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <div>
+              <h4>Cari Room di Global</h4>
+              <p>Kirim atau terima undangan permainan publik langsung di Global Chat.</p>
+            </div>
+            <span class="zoom-pill"><i class="mdi mdi-magnify-plus-outline"></i> Perbesar</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<!-- Download Section (uno_7) -->
+<section id="unduh" class="reveal">
+  <div class="container">
+    <div class="download-box">
+      <div>
+        <span class="badge-pill">
+          <i class="mdi mdi-cellphone-link"></i>
+          Cross-Platform
+        </span>
+        <h2 class="comic-title">Tersedia di <span>Android & Windows</span></h2>
+        <p>
+          Mainkan UNO+ Party Arena di mana saja lewat smartphone Android atau layar lebar PC Windows kamu. Siapkan room dan ajak temanmu bertanding sekarang!
+        </p>
+
+        <div class="platform-buttons">
+          <a href="#download-android" class="btn-comic btn-green platform-btn burst-trigger">
+            <span class="platform-main">
+              <i class="mdi mdi-android"></i>
+              <span>Android</span>
+            </span>
+            <span class="platform-size">97 MB</span>
+          </a>
+          <a href="#download-windows" class="btn-comic btn-blue platform-btn burst-trigger">
+            <span class="platform-main">
+              <i class="mdi mdi-microsoft-windows"></i>
+              <span>Windows</span>
+            </span>
+            <span class="platform-size">139 MB</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="download-preview">
+        <img src="uno_7.jpg" alt="UNO+ Party Arena Available on Android and Windows" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-logos">
+      <div class="footer-logo-item janu">
+        <img src="logo_janup.png" alt="Janu Platforms" />
+      </div>
+      <span class="footer-divider" aria-hidden="true"></span>
+      <div class="footer-logo-item mattel">
+        <img src="logo_mattel.png" alt="Mattel" />
+      </div>
+    </div>
+    <p>
+      2026 &copy; Janu Platforms. All rights reserved. UNO+ Arena is developed by Janu Platforms. UNO trademarks and copyrights are owned by Mattel. All other trademarks belong to their respective owners.
+    </p>
+  </div>
+</footer>
+
+
+
+
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="Preview Screenshot" />
+      <div class="lightbox-bar">
+        <span id="lightbox-title"></span>
+        <button type="button" class="btn-comic btn-yellow" onclick="closeLightbox()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Lightbox Controls
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+
+    function openLightbox(src, title) {
+      lightboxImg.src = src;
+      lightboxTitle.textContent = title;
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target === lightbox) {
+        lightbox.classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // 2. Scroll Reveal Animation
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach((el) => observer.observe(el));
+
+    // 3. Ambient Flying Cards & Comic Chips in Background
+    const ambientLayer = document.getElementById('ambient-layer');
+    const cardAssets = ['kartu_1.png', 'kartu_2.png', 'kartu_3.png', 'kartu_4.png'];
+    const chipLabels = [
+      { text: '+2', bg: '#ffdf00' },
+      { text: '+5', bg: '#ff7b00' },
+      { text: 'UNO+', bg: '#0088ff' },
+      { text: 'FLIP', bg: '#e52521' },
+      { text: '★', bg: '#22b14c' }
+    ];
+
+    function spawnAmbientParticles() {
+      const totalItems = 14;
+      for (let i = 0; i < totalItems; i++) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'ambient-item';
+
+        const leftPos = Math.random() * 94;
+        const duration = 14 + Math.random() * 14;
+        const delay = -Math.random() * 20;
+        const drift = (Math.random() * 120 - 60).toFixed(0) + 'px';
+        const spin = (Math.random() > 0.5 ? 1 : -1) * (120 + Math.random() * 240) + 'deg';
+
+        wrapper.style.left = leftPos + '%';
+        wrapper.style.animationDuration = duration + 's';
+        wrapper.style.animationDelay = delay + 's';
+        wrapper.style.setProperty('--drift', drift);
+        wrapper.style.setProperty('--spin', spin);
+
+        if (i % 2 === 0) {
+          const img = document.createElement('img');
+          img.src = cardAssets[i % cardAssets.length];
+          img.alt = '';
+          wrapper.appendChild(img);
+        } else {
+          const chip = document.createElement('div');
+          const data = chipLabels[i % chipLabels.length];
+          chip.className = 'ambient-chip';
+          chip.textContent = data.text;
+          chip.style.background = data.bg;
+          wrapper.appendChild(chip);
+        }
+
+        ambientLayer.appendChild(wrapper);
+      }
+    }
+    spawnAmbientParticles();
+
+    // 4. Interactive 3D Tilt on Hero Banner
+    const heroTilt = document.getElementById('hero-tilt');
+    if (heroTilt) {
+      heroTilt.addEventListener('mousemove', (e) => {
+        const rect = heroTilt.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        heroTilt.style.transform = `rotateX(${(-y * 12).toFixed(1)}deg) rotateY(${(x * 14).toFixed(1)}deg) scale(1.03)`;
+      });
+
+      heroTilt.addEventListener('mouseleave', () => {
+        heroTilt.style.transform = 'rotate(1.5deg)';
+      });
+    }
+
+    // 5. Subtle Mouse Parallax on Ambient Layer
+    document.addEventListener('mousemove', (e) => {
+      const moveX = (e.clientX / window.innerWidth - 0.5) * -18;
+      const moveY = (e.clientY / window.innerHeight - 0.5) * -18;
+      ambientLayer.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+    });
+
+    // 6. Confetti Burst Effect on Click
+    const burstColors = ['#ffdf00', '#0088ff', '#e52521', '#22b14c', '#ffffff'];
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.burst-trigger');
+      if (!trigger) return;
+
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement('span');
+        p.className = 'burst-particle';
+        p.style.left = e.clientX + 'px';
+        p.style.top = e.clientY + 'px';
+        p.style.background = burstColors[i % burstColors.length];
+
+        const angle = (Math.PI * 2 * i) / 12 + (Math.random() * 0.4 - 0.2);
+        const dist = 42 + Math.random() * 48;
+        p.style.setProperty('--bx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--by', Math.sin(angle) * dist + 'px');
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 680);
+      }
+    });
+  </script>
+</body>
+</html>
