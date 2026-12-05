@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartoon+ iOS Style Reference — Elegant Dark Slate + Orange (MDI)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" />
+  <style>
+    :root {
+      /* Elegant Layered Dark (Not Pitch Black) */
+      --bg-canvas: #121216;
+      --bg-canvas-warm: #151312;
+      --surface-card: #1c1c22;
+      --surface-elevated: #25252d;
+      --surface-field: #2a2a33;
+      --glass-bar: rgba(24, 24, 30, 0.78);
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-strong: rgba(255, 255, 255, 0.14);
+
+      /* Typography */
+      --text-main: #f5f5f7;
+      --text-sub: #a1a1aa;
+      --text-muted: #71717a;
+
+      /* Signature Cartoon+ Orange */
+      --orange: #ff9500;
+      --orange-bright: #ffa826;
+      --orange-tint: rgba(255, 149, 0, 0.15);
+      --orange-glow: rgba(255, 149, 0, 0.25);
+      --green-tint: rgba(52, 211, 153, 0.14);
+      --green-soft: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 149, 0, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #161519 0%, #0d0d10 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 12px 42px;
+      gap: 16px;
+    }
+
+    /* Switcher */
+    .switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: 920px;
+      background: var(--glass-bar);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      padding: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+    }
+
+    .switcher button {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .switcher button:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .switcher button.active {
+      background: var(--orange);
+      color: #121216;
+      font-weight: 700;
+    }
+
+    /* iPhone Frame with Elegant Dark Slate Background */
+    .iphone {
+      width: 393px;
+      max-width: 100%;
+      height: 832px;
+      background:
+        radial-gradient(circle at 50% -6%, rgba(255, 149, 0, 0.14) 0%, transparent 38%),
+        linear-gradient(180deg, #16161b 0%, var(--bg-canvas) 100%);
+      border-radius: 48px;
+      border: 8px solid #232329;
+      box-shadow: 0 32px 85px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .iphone.landscape {
+      width: 790px;
+      height: 393px;
+      border-radius: 36px;
+    }
+
+    .ios-status {
+      height: 48px;
+      padding: 10px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 30;
+      flex-shrink: 0;
+      position: relative;
+      background: linear-gradient(to bottom, rgba(22, 22, 27, 0.88), transparent);
+    }
+
+    .dynamic-island {
+      width: 118px;
+      height: 32px;
+      background: #0b0b0e;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+    }
+
+    .iphone.landscape .dynamic-island {
+      display: none;
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+
+    .screen::-webkit-scrollbar {
+      display: none;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Reusable iOS Buttons & Surfaces */
+    .btn-orange {
+      width: 100%;
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange));
+      color: #121216;
+      border: none;
+      border-radius: 15px;
+      padding: 14px 18px;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--orange-glow);
+    }
+
+    .btn-tinted {
+      width: 100%;
+      background: var(--orange-tint);
+      color: var(--orange-bright);
+      border: 1px solid rgba(255, 149, 0, 0.22);
+      border-radius: 15px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .btn-surface {
+      width: 100%;
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--hairline);
+      border-radius: 15px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .circle-glass {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(28, 28, 34, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    .circle-glass.active-orange {
+      background: var(--orange);
+      color: #121216;
+      border-color: transparent;
+    }
+
+    .card-group {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-elevated);
+      color: var(--text-sub);
+      border: 1px solid var(--hairline);
+    }
+
+    .pill.orange {
+      background: var(--orange-tint);
+      color: var(--orange-bright);
+      border-color: rgba(255, 149, 0, 0.24);
+    }
+
+    .pill.solid-orange {
+      background: var(--orange);
+      color: #121216;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .pill.green {
+      background: var(--green-tint);
+      color: var(--green-soft);
+      border-color: rgba(52, 211, 153, 0.22);
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.35px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-title i {
+      color: var(--orange);
+      font-size: 20px;
+    }
+
+    .ios-tabbar {
+      height: 82px;
+      background: var(--glass-bar);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px 22px;
+      flex-shrink: 0;
+    }
+
+    .ios-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .ios-tab i {
+      font-size: 23px;
+    }
+
+    .ios-tab.active {
+      color: var(--orange-bright);
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       1. ONBOARDING CLEAN & ELEGANT
+    ========================================== */
+    .onboard-clean {
+      flex: 1;
+      padding: 12px 24px 28px;
+      background:
+        radial-gradient(ellipse at 50% 4%, rgba(255, 149, 0, 0.24) 0%, rgba(255, 149, 0, 0.06) 40%, transparent 72%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .welcome-block {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .brand-mark {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: var(--surface-card);
+      border: 1px solid rgba(255, 149, 0, 0.4);
+      box-shadow: 0 14px 34px var(--orange-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--orange);
+    }
+
+    .welcome-block h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .welcome-block p {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.45;
+      max-width: 300px;
+    }
+
+    .setup-clean {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--orange);
+      box-shadow: 0 10px 28px var(--orange-glow);
+    }
+
+    .avatar-face {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--surface-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+    }
+
+    .avatar-edit-btn {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #121216;
+      border: 2.5px solid var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .upload-link {
+      background: var(--orange-tint);
+      color: var(--orange-bright);
+      border: 1px solid rgba(255, 149, 0, 0.22);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .preset-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .preset-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface-card);
+      border: 1.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .preset-avatar.active {
+      border-color: var(--orange);
+      background: var(--orange-tint);
+      transform: scale(1.06);
+    }
+
+    .field-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .field-wrap label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      padding-left: 2px;
+    }
+
+    .field-input {
+      width: 100%;
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-size: 15.5px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .field-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field-input:focus {
+      border-color: var(--orange);
+      background: var(--surface-elevated);
+    }
+
+    /* ==========================================
+       2. BERANDA
+    ========================================== */
+    .home-wrap {
+      padding: 6px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-banner {
+      min-height: 365px;
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
+      background:
+        linear-gradient(to top, #121216 8%, rgba(18, 18, 22, 0.25) 56%, rgba(255, 149, 0, 0.12) 100%),
+        url('https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=800&q=80') center/cover;
+      box-shadow: 0 20px 45px rgba(255, 149, 0, 0.14);
+      border: 1px solid var(--hairline);
+    }
+
+    .hero-banner h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-banner p {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .continue-card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      position: relative;
+    }
+
+    .continue-thumb {
+      width: 72px;
+      height: 98px;
+      border-radius: 12px;
+      background: linear-gradient(150deg, #3a2514, var(--surface-elevated));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--surface-field);
+      overflow: hidden;
+    }
+
+    .progress-bar > div {
+      width: 34%;
+      height: 100%;
+      background: var(--orange);
+      border-radius: 999px;
+    }
+
+    .poster-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .poster-card {
+      aspect-ratio: 2 / 3;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #2a221c, var(--surface-card));
+      border: 1px solid var(--hairline);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ==========================================
+       3. DETAIL FILM
+    ========================================== */
+    .detail-hero {
+      height: 245px;
+      background:
+        linear-gradient(to bottom, rgba(18, 18, 22, 0.3), var(--bg-canvas)),
+        url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80') center/cover;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+
+    .detail-content {
+      padding: 0 16px 32px;
+      margin-top: -46px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .detail-poster {
+      width: 110px;
+      height: 160px;
+      border-radius: 16px;
+      background: linear-gradient(150deg, #2f3848, var(--surface-card));
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      padding: 10px;
+      display: flex;
+      align-items: flex-end;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .trailer-box {
+      height: 176px;
+      border-radius: 18px;
+      background:
+        linear-gradient(rgba(18, 18, 22, 0.2), rgba(18, 18, 22, 0.45)),
+        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80') center/cover;
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-fab {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #121216;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 10px 26px var(--orange-glow);
+    }
+
+    .cast-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .cast-tile {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .cast-tile .pic {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .cast-tile strong {
+      display: block;
+      font-size: 11.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cast-tile span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==========================================
+       4, 5, 6: NOBAR / BUAT ROOM / GABUNG ROOM
+    ========================================== */
+    .page-pad {
+      padding: 6px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .toggle-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toggle-tile {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .toggle-tile.active {
+      background: var(--orange-tint);
+      border-color: var(--orange);
+      color: var(--orange-bright);
+    }
+
+    .empty-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 28px 18px;
+    }
+
+    .empty-box .ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--orange-tint);
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================
+       7. PENGATURAN
+    ========================================== */
+    .seg-bar {
+      background: var(--surface-elevated);
+      padding: 3px;
+      border-radius: 11px;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 3px;
+    }
+
+    .seg-item {
+      padding: 8px 6px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .seg-item.active {
+      background: var(--orange);
+      color: #121216;
+      font-weight: 700;
+    }
+
+    .ja-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #121216;
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================
+       8. VIDEO PLAYER LANDSCAPE
+    ========================================== */
+    .player-stage {
+      flex: 1;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 149, 0, 0.08) 0%, #111115 75%);
+      padding: 10px 22px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .server-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .server-scroll::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="switcher">
+    <button class="active" onclick="openScreen('onboarding', false, this)">1. Onboarding</button>
+    <button onclick="openScreen('home', false, this)">2. Beranda</button>
+    <button onclick="openScreen('detail', false, this)">3. Detail Film</button>
+    <button onclick="openScreen('nobar', false, this)">4. Nonton Bareng</button>
+    <button onclick="openScreen('create', false, this)">5. Buat Room</button>
+    <button onclick="openScreen('join', false, this)">6. Gabung Room</button>
+    <button onclick="openScreen('settings', false, this)">7. Pengaturan</button>
+    <button onclick="openScreen('player', true, this)">8. Player Video</button>
+  </div>
+
+  <div class="iphone" id="iphoneFrame">
+    <div class="ios-status">
+      <span>12:20</span>
+      <div class="dynamic-island"></div>
+      <div style="display: flex; align-items: center; gap: 5px; font-size: 14px;">
+        <i class="mdi mdi-wifi"></i>
+        <i class="mdi mdi-battery-80"></i>
+      </div>
+    </div>
+
+    <!-- 1. ONBOARDING -->
+    <div class="screen active" id="screen-onboarding">
+      <div class="onboard-clean">
+        <div class="welcome-block">
+          <div class="brand-mark">c+</div>
+          <h1>Selamat Datang di Cartoon+</h1>
+          <p>Nonton ribuan kartun, anime &amp; film favoritmu gratis tanpa gangguan!</p>
+        </div>
+
+        <div class="setup-clean">
+          <div class="avatar-wrap">
+            <div class="avatar-face" id="activeAvatar">🦊</div>
+            <button class="avatar-edit-btn" title="Ganti foto"><i class="mdi mdi-camera"></i></button>
+          </div>
+
+          <button class="upload-link">
+            <i class="mdi mdi-image-plus"></i> Upload Foto Sendiri
+          </button>
+
+          <div class="preset-strip">
+            <div class="preset-avatar active" onclick="pickAvatar('🦊', this)">🦊</div>
+            <div class="preset-avatar" onclick="pickAvatar('👦🏻', this)">👦🏻</div>
+            <div class="preset-avatar" onclick="pickAvatar('👧🏻', this)">👧🏻</div>
+          </div>
+
+          <div class="field-wrap">
+            <label for="usernameInput">Nama Kamu</label>
+            <input id="usernameInput" class="field-input" type="text" placeholder="Contoh: Jaguar" />
+          </div>
+        </div>
+
+        <button class="btn-orange">
+          Mulai Nonton di Cartoon+!
+          <i class="mdi mdi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. BERANDA -->
+    <div class="screen" id="screen-home">
+      <div class="home-wrap">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 42px; height: 42px; border-radius: 50%; background: var(--orange); color: #121216; display: flex; align-items: center; justify-content: center; font-size: 21px;">🦊</div>
+            <div>
+              <span style="display: block; font-size: 12px; color: var(--orange-bright); font-weight: 600;">Selamat siang,</span>
+              <strong style="font-size: 18px; letter-spacing: -0.3px;">januar</strong>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="circle-glass"><i class="mdi mdi-account-group"></i></button>
+            <button class="circle-glass"><i class="mdi mdi-magnify"></i></button>
+          </div>
+        </div>
+
+        <div class="hero-banner">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12px; color: var(--text-sub);">
+            <span class="pill solid-orange">MOVIE</span>
+            <span style="color: var(--orange-bright); font-weight: 700;"><i class="mdi mdi-star"></i> 8.6</span>
+            <span>2026</span>
+            <span>• Sci-Fi • Aksi</span>
+          </div>
+          <h2>Avengers: Doomsday</h2>
+          <p>Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px;">
+            <button class="btn-orange"><i class="mdi mdi-play"></i> Putar</button>
+            <button class="btn-surface"><i class="mdi mdi-information-outline"></i> Info Lengkap</button>
+          </div>
+          <div style="display: flex; justify-content: center; gap: 5px; margin-top: 2px;">
+            <span style="width: 18px; height: 5px; border-radius: 99px; background: var(--orange);"></span>
+            <span style="width: 5px; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.25);"></span>
+            <span style="width: 5px; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.25);"></span>
+            <span style="width: 5px; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.25);"></span>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div class="section-title"><i class="mdi mdi-play-circle"></i> Lanjutkan Menonton</div>
+            <span style="font-size: 12px; color: var(--text-muted);">7 tayangan</span>
+          </div>
+          <div class="continue-card">
+            <div class="continue-thumb">
+              <div class="play-fab" style="width: 36px; height: 36px; font-size: 18px;"><i class="mdi mdi-play"></i></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+              <span class="pill orange" style="width: fit-content; font-size: 10px;">LANJUTKAN MENONTON</span>
+              <strong style="font-size: 15px; padding-right: 18px;">Ibu, Bagaimana Aku Tanpamu?</strong>
+              <span style="font-size: 11px; color: var(--text-muted);"><i class="mdi mdi-clock-outline"></i> Menit 18:24</span>
+              <div class="progress-bar"><div></div></div>
+              <button class="btn-orange" style="padding: 9px 12px; font-size: 13px;">
+                <i class="mdi mdi-play"></i> Lanjut Nonton
+              </button>
+            </div>
+            <i class="mdi mdi-close" style="position: absolute; top: 12px; right: 12px; color: var(--text-muted);"></i>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div class="section-title"><i class="mdi mdi-history"></i> Riwayat Menonton (7)</div>
+            <span style="font-size: 13px; color: var(--orange-bright); font-weight: 600;">Lihat Semua <i class="mdi mdi-chevron-right"></i></span>
+          </div>
+          <div class="poster-grid-3">
+            <div class="poster-card">
+              <div style="display: flex; justify-content: space-between; gap: 4px;">
+                <span class="pill solid-orange" style="padding: 2px 6px; font-size: 9px;">MOVIE</span>
+                <span class="pill" style="padding: 2px 6px; font-size: 9px; color: var(--orange-bright);">★ 4.6</span>
+              </div>
+              <strong style="font-size: 12px;">IDIL</strong>
+            </div>
+            <div class="poster-card">
+              <div style="display: flex; justify-content: space-between; gap: 4px;">
+                <span class="pill solid-orange" style="padding: 2px 6px; font-size: 9px;">MOVIE</span>
+                <span class="pill" style="padding: 2px 6px; font-size: 9px; color: var(--orange-bright);">★ 6.1</span>
+              </div>
+              <strong style="font-size: 12px;">5 cm</strong>
+            </div>
+            <div class="poster-card">
+              <div style="display: flex; justify-content: space-between; gap: 4px;">
+                <span class="pill solid-orange" style="padding: 2px 6px; font-size: 9px;">MOVIE</span>
+                <span class="pill" style="padding: 2px 6px; font-size: 9px; color: var(--orange-bright);">★ 8.4</span>
+              </div>
+              <strong style="font-size: 12px;">Drawing Closer</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ios-tabbar">
+        <div class="ios-tab active"><i class="mdi mdi-home"></i>Beranda</div>
+        <div class="ios-tab"><i class="mdi mdi-movie-open-outline"></i>Kategori</div>
+        <div class="ios-tab"><i class="mdi mdi-magnify"></i>Cari</div>
+        <div class="ios-tab"><i class="mdi mdi-heart-outline"></i>Favorit Saya</div>
+        <div class="ios-tab"><i class="mdi mdi-cog-outline"></i>Pengaturan</div>
+      </div>
+    </div>
+
+    <!-- 3. DETAIL FILM -->
+    <div class="screen" id="screen-detail">
+      <div class="detail-hero">
+        <button class="circle-glass"><i class="mdi mdi-arrow-left"></i></button>
+        <button class="circle-glass active-orange"><i class="mdi mdi-heart"></i></button>
+      </div>
+
+      <div class="detail-content">
+        <div style="display: flex; gap: 14px; align-items: flex-end;">
+          <div class="detail-poster">5 cm</div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <h1 style="font-size: 22px; font-weight: 800; letter-spacing: -0.4px;">5 cm</h1>
+            <p style="font-size: 12px; color: var(--text-sub); line-height: 1.35;">17 Agustus di puncak tertinggi Jawa, 5 sahabat 2 cinta...</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+              <span class="pill orange"><i class="mdi mdi-star"></i> 6.9</span>
+              <span style="font-size: 12px; color: var(--text-sub);">2012</span>
+              <span class="pill">Usia 21+</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <span class="pill">MOVIE • ULTRA HD</span>
+              <span class="pill green"><i class="mdi mdi-check-circle"></i> SELESAI</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+          <span class="pill">Percintaan</span>
+          <span class="pill">Drama</span>
+          <span class="pill">Petualangan</span>
+          <span class="pill"><i class="mdi mdi-clock-outline"></i> 2 jam 5 menit</span>
+        </div>
+
+        <div>
+          <div class="section-title" style="margin-bottom: 6px;">Sinopsis</div>
+          <p style="font-size: 13.5px; color: var(--text-sub); line-height: 1.5;">
+            Five friends embark on a mission to climb the highest peak in Java, overcoming obstacles on the way and discovering the true meaning of friendship.
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="card-group" style="padding: 13px;">
+            <span style="font-size: 12px; color: var(--text-sub); display: flex; align-items: center; gap: 5px;"><i class="mdi mdi-information" style="color: var(--orange);"></i> Status</span>
+            <strong style="font-size: 14px; margin-top: 4px; display: block;">Released</strong>
+          </div>
+          <div class="card-group" style="padding: 13px;">
+            <span style="font-size: 12px; color: var(--text-sub); display: flex; align-items: center; gap: 5px;"><i class="mdi mdi-account-tie" style="color: var(--orange);"></i> Sutradara</span>
+            <strong style="font-size: 14px; margin-top: 4px; display: block;">Rizal Mantovani</strong>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title" style="margin-bottom: 10px;"><i class="mdi mdi-play"></i> Official Trailer</div>
+          <div class="trailer-box">
+            <div class="play-fab"><i class="mdi mdi-play"></i></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div class="section-title"><i class="mdi mdi-account-group"></i> Pemeran</div>
+            <span style="font-size: 13px; color: var(--orange-bright); font-weight: 600;">Semua</span>
+          </div>
+          <div class="cast-grid-4">
+            <div class="cast-tile"><div class="pic"><i class="mdi mdi-account"></i></div><strong>Ali Wong</strong><span>Lilith (voice)</span></div>
+            <div class="cast-tile"><div class="pic"><i class="mdi mdi-account"></i></div><strong>Amanda Sey...</strong><span>Cinderella</span></div>
+            <div class="cast-tile"><div class="pic"><i class="mdi mdi-account"></i></div><strong>Stephanie Hsu</strong><span>Margot</span></div>
+            <div class="cast-tile"><div class="pic"><i class="mdi mdi-account"></i></div><strong>Nikki Glaser</strong><span>Priscilla</span></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button class="btn-orange"><i class="mdi mdi-play"></i> Tonton Film</button>
+          <button class="btn-tinted"><i class="mdi mdi-account-group"></i> Nonton Bareng</button>
+          <button class="btn-surface"><i class="mdi mdi-filmstrip-box-multiple" style="color: var(--orange);"></i> Film Terkait (6)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. NONTON BARENG -->
+    <div class="screen" id="screen-nobar">
+      <div class="page-pad">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button class="circle-glass"><i class="mdi mdi-arrow-left"></i></button>
+            <div>
+              <strong style="font-size: 18px; display: block;">Nonton Bareng</strong>
+              <span style="font-size: 12px; color: var(--text-sub);">Masuk sebagai januar</span>
+            </div>
+          </div>
+          <button class="circle-glass"><i class="mdi mdi-cog" style="color: var(--orange);"></i></button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <button class="btn-orange"><i class="mdi mdi-plus"></i> Buat Room</button>
+          <button class="btn-tinted"><i class="mdi mdi-account-multiple-plus"></i> Gabung Room</button>
+        </div>
+
+        <div class="section-title" style="font-size: 16px; margin-top: 4px;"><i class="mdi mdi-earth"></i> Room publik</div>
+
+        <div class="empty-box">
+          <div class="ring"><i class="mdi mdi-earth"></i></div>
+          <strong style="font-size: 16px;">Belum ada room publik aktif</strong>
+          <p style="font-size: 13px; color: var(--text-sub); line-height: 1.45;">
+            Room publik yang sedang menunggu atau menonton akan muncul di sini.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. BUAT ROOM -->
+    <div class="screen" id="screen-create">
+      <div class="page-pad">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+          <div>
+            <strong style="font-size: 18px; display: block;">Buat Room</strong>
+            <span style="font-size: 12px; color: var(--text-sub);">Pilih film dan atur akses room</span>
+          </div>
+          <button class="circle-glass"><i class="mdi mdi-close"></i></button>
+        </div>
+
+        <div style="position: relative;">
+          <i class="mdi mdi-movie-search" style="position: absolute; left: 13px; top: 13px; color: var(--orange); font-size: 18px;"></i>
+          <input class="field-input" style="padding-left: 40px;" placeholder="Cari film atau series" />
+        </div>
+
+        <div class="card-group" style="padding: 12px; display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 11px;">
+            <div style="width: 44px; height: 62px; border-radius: 10px; background: var(--surface-elevated); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;">5 cm</div>
+            <div>
+              <strong style="font-size: 15px; display: block;">5 cm</strong>
+              <span style="font-size: 12px; color: var(--text-sub);">Film • 2012</span>
+            </div>
+          </div>
+          <span style="color: var(--orange-bright); font-size: 13px; font-weight: 700;">Ganti</span>
+        </div>
+
+        <input class="field-input" placeholder="Nama room" />
+
+        <div class="card-group" style="padding: 13px 15px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <strong style="font-size: 14px; display: block;">Batas anggota</strong>
+            <span style="font-size: 12px; color: var(--text-sub);">Termasuk host • maks. 50</span>
+          </div>
+          <span style="background: var(--surface-elevated); padding: 7px 14px; border-radius: 9px; font-weight: 700;">50</span>
+        </div>
+
+        <div class="toggle-2x2">
+          <div class="toggle-tile active"><i class="mdi mdi-earth"></i> Publik</div>
+          <div class="toggle-tile"><i class="mdi mdi-lock"></i> Private</div>
+          <div class="toggle-tile"><i class="mdi mdi-movie-open"></i> Bioskop 3D</div>
+          <div class="toggle-tile active"><i class="mdi mdi-play"></i> Player biasa</div>
+        </div>
+
+        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+          Room publik mendapat kode gabung unik dan bisa ditemukan semua orang.
+        </p>
+
+        <button class="btn-orange" style="margin-top: auto;">Buat Room</button>
+      </div>
+    </div>
+
+    <!-- 6. GABUNG ROOM -->
+    <div class="screen" id="screen-join">
+      <div class="page-pad">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+          <div>
+            <strong style="font-size: 18px; display: block;">Gabung Room</strong>
+            <span style="font-size: 12px; color: var(--text-sub);">Pilih room publik atau masukkan kode room</span>
+          </div>
+          <button class="circle-glass"><i class="mdi mdi-close"></i></button>
+        </div>
+
+        <input class="field-input" placeholder="Masukkan kode room" />
+        <button class="btn-orange">Gabung</button>
+      </div>
+    </div>
+
+    <!-- 7. PENGATURAN -->
+    <div class="screen" id="screen-settings">
+      <div class="page-pad" style="gap: 18px;">
+        <h1 style="font-size: 28px; font-weight: 800; letter-spacing: -0.5px;">Pengaturan</h1>
+
+        <div class="card-group" style="padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--orange); color: #121216; display: flex; align-items: center; justify-content: center; font-size: 24px;">🦊</div>
+            <div>
+              <strong style="font-size: 17px; display: block;">januar</strong>
+              <span style="font-size: 12px; color: var(--orange-bright);">Profil Cartoon+</span>
+            </div>
+          </div>
+          <span class="pill orange"><i class="mdi mdi-pencil"></i> Edit Profil</span>
+        </div>
+
+        <div class="card-group" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;">
+          <div class="section-title" style="font-size: 15px;"><i class="mdi mdi-web"></i> Bahasa Aplikasi</div>
+          <div class="seg-bar">
+            <div class="seg-item">English</div>
+            <div class="seg-item active"><i class="mdi mdi-check"></i> Bahasa Indonesia</div>
+          </div>
+        </div>
+
+        <div class="card-group" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;">
+          <div class="section-title" style="font-size: 15px;"><i class="mdi mdi-movie-open"></i> Kualitas Bioskop 3D</div>
+          <p style="font-size: 12.5px; color: var(--text-sub);">Pilih tingkat render untuk menyeimbangkan visual dan performa.</p>
+          <div class="seg-bar">
+            <div class="seg-item">Low</div>
+            <div class="seg-item">Medium</div>
+            <div class="seg-item active">High</div>
+          </div>
+          <span style="font-size: 11.5px; color: var(--text-muted);">Resolusi lebih tinggi, bayangan lebih detail, dan gerakan lebih mulus.</span>
+        </div>
+
+        <div class="card-group" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;">
+          <div class="section-title" style="font-size: 15px;"><i class="mdi mdi-dns"></i> DNS AdGuard</div>
+          <p style="font-size: 12.5px; color: var(--text-sub); line-height: 1.45;">
+            Hostname ini memblokir banyak iklan dan pelacak. Pengaturan Private DNS berlaku untuk seluruh perangkat dan harus diaktifkan dari Android.
+          </p>
+          <div style="background: var(--surface-elevated); padding: 11px 13px; border-radius: 10px; color: var(--orange-bright); font-weight: 600; font-size: 13.5px; border: 1px solid var(--hairline);">
+            dns.adguard-dns.com
+          </div>
+          <button class="btn-tinted" style="padding: 11px;">Buka pengaturan Private DNS</button>
+          <span style="font-size: 11.5px; color: var(--text-muted); line-height: 1.4;">
+            Di pengaturan, pilih Nama host penyedia DNS Pribadi, tempel hostname di atas, lalu simpan.
+          </span>
+        </div>
+
+        <div class="card-group" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px;">
+          <div class="section-title" style="font-size: 15px;"><i class="mdi mdi-account"></i> Profil Pengembang</div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="ja-circle">JA</div>
+            <div>
+              <strong style="font-size: 15px; color: var(--orange-bright); display: block;">@januaradhin</strong>
+              <span style="font-size: 13px; color: var(--text-sub);">Januar Adhi Nugroho</span>
+            </div>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-sub); line-height: 1.5;">
+            Halo! Nama ku Januar Adhi Nugroho, saat ini saya sedang menjalani masa gapyear, untuk mengisi waktu luang ini saya mengembangkan aplikasi secara otodidak! Dukung aku terus ya
+          </p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <button class="btn-surface" style="padding: 10px; font-size: 13.5px;"><i class="mdi mdi-instagram"></i> Instagram</button>
+            <button class="btn-surface" style="padding: 10px; font-size: 13.5px;"><i class="mdi mdi-music-note"></i> TikTok</button>
+          </div>
+        </div>
+
+        <div class="card-group" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;">
+          <div class="section-title" style="font-size: 15px;"><i class="mdi mdi-heart"></i> Dukung Kreator (Donasi)</div>
+          <p style="font-size: 12.5px; color: var(--text-sub); line-height: 1.5;">
+            Suka dengan aplikasi Cartoon+? Bantu dukung pengembangan aplikasi ini agar terus update dan bebas iklan dengan memberikan donasi terbaikmu di Traktir Kopi / Trakteer!
+          </p>
+          <button class="btn-orange" style="padding: 12px; font-size: 14px;"><i class="mdi mdi-heart"></i> Donasi Sekarang (Traktir Kopi)</button>
+        </div>
+
+        <div class="card-group" style="padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;">
+          <div class="section-title" style="font-size: 15px;"><i class="mdi mdi-movie-open"></i> Tentang Cartoon+</div>
+          <i class="mdi mdi-chevron-right" style="color: var(--text-muted);"></i>
+        </div>
+      </div>
+
+      <div class="ios-tabbar">
+        <div class="ios-tab"><i class="mdi mdi-home-outline"></i>Beranda</div>
+        <div class="ios-tab"><i class="mdi mdi-movie-open-outline"></i>Kategori</div>
+        <div class="ios-tab"><i class="mdi mdi-magnify"></i>Cari</div>
+        <div class="ios-tab"><i class="mdi mdi-heart-outline"></i>Favorit Saya</div>
+        <div class="ios-tab active"><i class="mdi mdi-cog"></i>Pengaturan</div>
+      </div>
+    </div>
+
+    <!-- 8. PLAYER VIDEO -->
+    <div class="screen" id="screen-player">
+      <div class="player-stage">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button class="circle-glass"><i class="mdi mdi-arrow-left"></i></button>
+            <div>
+              <strong style="font-size: 16px; display: block;">Drawing Closer</strong>
+              <span style="font-size: 12px; color: var(--orange-bright);">★ 8.4 <span style="color: var(--text-sub);">• 2024</span></span>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+            <button class="circle-glass" style="width: 34px; height: 34px; font-size: 17px;"><i class="mdi mdi-volume-high"></i></button>
+            <button class="circle-glass" style="width: 34px; height: 34px; font-size: 17px;"><i class="mdi mdi-closed-caption"></i></button>
+            <span class="pill"><i class="mdi mdi-tune"></i> Auto</span>
+            <span class="pill"><i class="mdi mdi-fast-forward"></i> 1.0x</span>
+            <button class="circle-glass" style="width: 34px; height: 34px; font-size: 17px;"><i class="mdi mdi-refresh"></i></button>
+            <div class="seg-bar" style="border-radius: 999px; padding: 2px;">
+              <span class="pill solid-orange" style="padding: 4px 10px;">2D</span>
+              <span style="padding: 4px 10px; font-size: 12px; color: var(--text-sub); font-weight: 600;">3D</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+          <div style="display: flex; align-items: center; gap: 28px;">
+            <button class="circle-glass" style="width: 44px; height: 44px;"><i class="mdi mdi-rewind-10"></i></button>
+            <div class="play-fab" style="width: 60px; height: 60px;"><i class="mdi mdi-pause"></i></div>
+            <button class="circle-glass" style="width: 44px; height: 44px;"><i class="mdi mdi-fast-forward-10"></i></button>
+          </div>
+          <div style="width: 64%; display: flex; flex-direction: column; gap: 6px;">
+            <span style="font-size: 12px; color: var(--text-sub);">0:00</span>
+            <div class="progress-bar"><div></div></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <div class="section-title" style="font-size: 13.5px;"><i class="mdi mdi-server"></i> Daftar Server Video</div>
+            <span style="font-size: 11px; color: var(--text-muted);">Jika pemutaran lambat atau buffering, ganti server di bawah ini:</span>
+          </div>
+          <div class="server-scroll">
+            <span class="pill">Server 1</span>
+            <span class="pill">Server 2</span>
+            <span class="pill">Server 3</span>
+            <span class="pill">Server 4</span>
+            <span class="pill">Server 5</span>
+            <span class="pill solid-orange"><i class="mdi mdi-check-circle"></i> Server 6</span>
+            <span class="pill">Server 7</span>
+            <span class="pill">Server 8</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openScreen(name, landscape, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + name).classList.add('active');
+
+      document.querySelectorAll('.switcher button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const frame = document.getElementById('iphoneFrame');
+      if (landscape) {
+        frame.classList.add('landscape');
+      } else {
+        frame.classList.remove('landscape');
+      }
+    }
+
+    function pickAvatar(emoji, el) {
+      document.getElementById('activeAvatar').textContent = emoji;
+      document.querySelectorAll('.preset-avatar').forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
